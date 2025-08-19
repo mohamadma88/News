@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+      <div class="single_post">
+         <div class="container-fluid">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+               <div class="row">
+                  <div class="col-md-2"></div>
+                  <div class="col-md-8">
+                     <div class="post_img">
+                        <img src="{{ article_detail.image1.url }}" alt="">
+                     </div>
+                  </div>
+                  <div class="col-md-2"></div>
+               </div>
+               <div class="posts_meta text-center">
+                  <span><i class="fa fa-comment-o"></i> 25 نظر</span>
+                  <span><i class="fa fa-archive"></i> {{ article_detail.tags.all }}</span>
+                  <span><i class="fa fa-calendar"></i> ({{ article_detail.created_at.date }})</span>
+               </div>
+               <div class="post_content">
+                  <h4>| {{ article_detail.title }}</h4>
+                  <p>{{ article_detail.description }}</p>
+                  <img src="{{ article_detail.image2.url }}" alt="">
+               </div>
+               <div class="comments_form">
+                  <h5>دیدگاه شما </h5>
+                  <form method="post">
+                      {% csrf_token %}
+                     <div class="form-row">
+                        <div class="col-md-6">
+                           <input type="text" class="form-control" placeholder="نام شما" name="name" >
+                        </div>
+                        <div class="col-md-6">
+                           <input type="email" class="form-control" placeholder="ایمیل" name="email">
+                        </div>
+                        <div class="col-md-12">
+                           <textarea class="form-control" placeholder="نظر شما ..."name="text"></textarea>
+                        </div>
+                        <div class="col-md-12">
+                           <div class="text-left">
+                              <button class="btn btn-primary">ثبت نظر</button>
+                           </div>
+                        </div>
+                     </div>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="clear-fix"></div>
+{% endblock %}
